@@ -1493,13 +1493,21 @@
 			drunk = TRUE
 
 	var/medbot = FALSE
+	var/secbot = FALSE
 	if(mind && (mind.assigned_role == "Medical Doctor" || mind.assigned_role == "Chief Medical Officer"))
 		medbot = TRUE
+	if(mind && (mind.assigned_role == "Security Operative" || mind.assigned_role == "Head of Security"))
+		secbot = TRUE
 
-	if(drunk && medbot)
-		if(!drunk_music_playing)
-			playsound_local(src, 'sound/music/serpenti.mp3', 25, 0)
-			drunk_music_playing = TRUE
+	if(drunk)
+		if(medbot)
+			if(!drunk_music_playing)
+				playsound_local(src, 'sound/music/serpenti.mp3', 35, 0)
+				drunk_music_playing = TRUE
+		if(secbot)
+			if(!drunk_music_playing)
+				playsound_local(src, 'sound/music/operatvies.ogg', 35, 0)
+				drunk_music_playing = TRUE
 	else
 		if(drunk_music_playing)
 			//if(client)
