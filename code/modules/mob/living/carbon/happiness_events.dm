@@ -251,19 +251,19 @@
 
 /datum/happiness_event/verymildpain
 	description = "<span class='danger'>Болит...</span>\n"
-	happiness = -2
+	happiness = -5
 	timeout = 1800
 	group = "pain"
 
 /datum/happiness_event/mildpain
 	description = "<span class='danger'>Очень... больно!</span>\n"
-	happiness = -5
+	happiness = -10
 	timeout = 1800
 	group = "pain"
 
 /datum/happiness_event/pain
 	description = "<span class='danger'>КАК ЖЕ БОЛЬНО!!!</span>\n"
-	happiness = -12
+	happiness = -25
 	timeout = 1800
 	group = "pain"
 
