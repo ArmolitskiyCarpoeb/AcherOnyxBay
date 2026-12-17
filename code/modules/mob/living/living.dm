@@ -162,7 +162,7 @@
 
 	// Running into things.
 	if(!istype(AM, /atom/movable) || AM.anchored || AM.atom_flags & ATOM_FLAG_UNPUSHABLE)
-		if(confused && prob(50) && m_intent == M_RUN && !lying)
+		if(prob(85) && m_intent == M_RUN && !lying)
 			var/obj/machinery/disposal/D = AM
 
 			if(istype(D) && !(D.stat & BROKEN))
@@ -176,11 +176,12 @@
 
 				forceMove(AM)
 			else
-				Weaken(2)
+				Weaken(3)
 				playsound(loc, SFX_FIGHTING_PUNCH, rand(80, 100), 1, -1)
+				play_hitby_sound(AM)
 				visible_message(SPAN_WARNING("[src] [pick("ran", "slammed")] into \the [AM]!"))
 
-			src.apply_damage(5, BRUTE)
+			src.apply_damage(10, BRUTE, BP_HEAD)
 		return
 
 	// No
@@ -660,11 +661,7 @@
 	. = ..()
 	if(was_lying != lying)
 		update_vision_cone()
-/*
-/mob/living/keybind_face_direction(direction)
-	facedir(direction)
-	update_vision_cone()
-*/
+
 /mob/living/proc/can_pull()
 	if(!moving)
 		return FALSE
