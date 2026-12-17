@@ -100,6 +100,7 @@
 	add_think_ctx("remove_from_examine_context", CALLBACK(src, nameof(.proc/remove_from_recent_examines)), 0)
 	add_think_ctx("weaken_context", CALLBACK(src, nameof(.proc/Weaken)), 0)
 	add_think_ctx("post_close_winset", CALLBACK(src, nameof(.proc/post_close_winset)), 0)
+	//add_think_ctx("facing_slowdown", CALLBACK(src, nameof(.proc/clear_facing_slowdown)), 0)
 	register_signal(src, SIGNAL_SEE_IN_DARK_SET,	nameof(.proc/set_blackness))
 	register_signal(src, SIGNAL_SEE_INVISIBLE_SET,	nameof(.proc/set_blackness))
 	register_signal(src, SIGNAL_SIGHT_SET,			nameof(.proc/set_blackness))
@@ -1065,6 +1066,11 @@
 		set_dir(dir)
 		facing_dir = dir
 	update_fixdir_icon()
+
+	if(facing_dir)
+		add_or_update_variable_movespeed_modifier(/datum/movespeed_modifier/facing)
+	else
+		remove_movespeed_modifier(/datum/movespeed_modifier/facing)
 
 /mob/set_dir(newdir)
 	if(facing_dir)
