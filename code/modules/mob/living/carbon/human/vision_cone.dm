@@ -66,20 +66,14 @@
 
 /mob/living/proc/handle_fov_footsteps()
 	for(var/client/C in in_vision_cones)
-		var/datum/component/fov_comp/comp = get_component(/datum/component/fov_comp)
-		if(!comp)
-			return
-		if(src in comp.hidden_mobs)
-			var/turf/T = get_turf(src)
-			if(!T)
-				continue
-			var/image/I = image('icons/effects/footstepsound.dmi', T, "default", layer = 18)
-			C.images += I
-			spawn(4)
-				if(src && !QDELETED(src))
-					clear_fov_footstep(C, I)
-		else
-			in_vision_cones.Remove(C)
+		var/turf/T = get_turf(src)
+		if(!T)
+			continue
+		var/image/I = image('icons/effects/footstepsound.dmi', T, "default", layer = 18)
+		C.images += I
+		spawn(4)
+			if(src && !QDELETED(src))
+				clear_fov_footstep(C, I)
 
 /*
 /mob/living/carbon/human/update_vision_cone()

@@ -1056,8 +1056,6 @@
 	else if(newdir)
 		facing_dir = newdir
 		dir = newdir
-		if(ishuman(src))
-			var/mob/living/carbon/human/H = src
 	else if(facing_dir)
 		facing_dir = null
 	else

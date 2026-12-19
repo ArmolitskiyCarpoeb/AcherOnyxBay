@@ -60,7 +60,6 @@ GLOBAL_ALIST_INIT(fov_angles, alist(FOV_NORMAL = 90, FOV_MASK = 160, FOV_HELMET 
 
 
 /datum/component/fov_comp/proc/init_fov()
-	var/mob/living/carbon/human/H = parent
 	fov = new()
 	handle_fov_size()
 
@@ -187,6 +186,13 @@ GLOBAL_ALIST_INIT(fov_angles, alist(FOV_NORMAL = 90, FOV_MASK = 160, FOV_HELMET 
 	for(var/mob/living/T in hidden_mobs)
 		T.in_vision_cones -= C
 	hidden_mobs.Cut()
+
+/datum/component/fov_comp/proc/is_mob_hidden(mob/living/M)
+	var/mob/living/carbon/human/H = parent
+	if(!M || M == H.pulling)
+		return FALSE
+	return M in hidden_mobs
+
 #undef SHOW
 #undef HIDE
 #undef FOV_NORMAL
