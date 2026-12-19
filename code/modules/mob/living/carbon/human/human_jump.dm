@@ -75,6 +75,7 @@
 		toggle_jump(HUMAN_POWER_JUMP)
 		return
 
+	var/orig_dir = dir
 	setClickCooldown(DEFAULT_ATTACK_COOLDOWN)
 	face_atom(A)
 	var/jump_distance = MAX_JUMP_LENGTH
@@ -117,6 +118,8 @@
 		src.apply_damage(45, PAIN, legs_to_hurt, 0)
 		src.apply_damage(10, BRUTE, legs_to_hurt, 0)
 		visible_message(SPAN_NOTICE("[src] jumped unsuccessfully and hurt foot!"))
+
+	set_dir(orig_dir)
 
 	spawn(2)
 		src.pass_flags = orig_flags

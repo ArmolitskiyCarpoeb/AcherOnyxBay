@@ -75,3 +75,7 @@
 
 /datum/movespeed_modifier/hamstring_magic
 	slowdown = -1.0
+
+/datum/movespeed_modifier/facing
+	variable = TRUE
+	slowdown = 1.5

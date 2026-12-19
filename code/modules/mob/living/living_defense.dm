@@ -268,6 +268,10 @@
 		sound_to_play = I.hitsound
 	else if(isliving(AM))
 		sound_to_play = SFX_FIGHTING_PUNCH
+	else if(isturf(AM) || isobj(AM))
+		sound_to_play = AM.hitby_sound
+		if(!sound_to_play)
+			sound_to_play = SFX_FIGHTING_PUNCH
 	if(!sound_to_play)
 		return
 
