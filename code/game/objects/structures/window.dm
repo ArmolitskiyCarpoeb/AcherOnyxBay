@@ -225,6 +225,15 @@
 
 		if (istype(user,/mob/living/carbon/human))
 			var/mob/living/carbon/human/H = user
+			if(H.stats[STAT_ST] >= 20)
+				H.visible_message(SPAN("danger", "[H] smashes through [src] with sheer strength!"))
+				H.do_attack_animation(src)
+				shatter()
+				return
+			if(H.stats[STAT_ST] >= 15)
+				H.do_attack_animation(src)
+				attack_generic(H,25)
+				return
 			if(H.species.can_shred(H))
 				attack_generic(H,25)
 				return

@@ -207,6 +207,13 @@
 /obj/machinery/door/window/attack_hand(mob/user)
 	if(ishuman(user))
 		var/mob/living/carbon/human/H = user
+		if(H.stats[STAT_ST] >= 15)
+			playsound(loc, GET_SFX(SFX_GLASS_HIT), 75, 1)
+			visible_message("<span class='danger'>[user] smashes against the [name].</span>")
+			user.do_attack_animation(src)
+			user.setClickCooldown(DEFAULT_QUICK_COOLDOWN)
+			take_damage(25)
+			return
 		if(H.species?.can_shred(H))
 			playsound(loc, GET_SFX(SFX_GLASS_HIT), 75, 1)
 			visible_message("<span class='danger'>[user] smashes against the [name].</span>")

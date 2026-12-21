@@ -101,6 +101,14 @@
 			fail_smash(user)
 			return 1
 
+	if(istype(user, /mob/living/carbon/human))
+		var/mob/living/carbon/human/H = user
+		if(H.stats[STAT_ST] >= 20)
+			H.visible_message(SPAN("danger", "[H] punches through [src] with immense force!"))
+			H.do_attack_animation(src)
+			success_smash(user)
+			return
+
 	try_touch(user, rotting)
 
 /turf/simulated/wall/attack_generic(mob/user, damage, attack_message, wallbreaker)
