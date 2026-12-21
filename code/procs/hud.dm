@@ -15,9 +15,12 @@ the HUD updates properly! */
 
 	GLOB.med_hud_users |= original_mob
 	proxy_mob = proxy_mob || original_mob
+	var/datum/component/fov_comp/fov_comp = original_mob.get_component(/datum/component/fov_comp)
 
 	for(var/mob/living/carbon/human/target in proxy_mob.in_view(get_turf(proxy_mob)))
 		if(target.is_invisible_to(proxy_mob))
+			continue
+		if(fov_comp && fov_comp.is_mob_hidden(target))
 			continue
 		if(local_scanner)
 			original_mob.add_client_image(target.hud_list[HEALTH_HUD])
@@ -36,9 +39,12 @@ the HUD updates properly! */
 
 	GLOB.sec_hud_users |= original_mob
 	proxy_mob = proxy_mob || original_mob
+	var/datum/component/fov_comp/fov_comp = original_mob.get_component(/datum/component/fov_comp)
 
 	for(var/mob/living/carbon/human/target in proxy_mob.in_view(get_turf(proxy_mob)))
 		if(target.is_invisible_to(proxy_mob))
+			continue
+		if(fov_comp && fov_comp.is_mob_hidden(target))
 			continue
 		original_mob.add_client_image(target.hud_list[ID_HUD])
 		if(advanced_mode)
@@ -53,9 +59,12 @@ the HUD updates properly! */
 
 	GLOB.xeno_hud_users |= original_mob
 	proxy_mob = proxy_mob || original_mob
+	var/datum/component/fov_comp/fov_comp = original_mob.get_component(/datum/component/fov_comp)
 
 	for(var/mob/living/carbon/human/target in proxy_mob.in_view(get_turf(proxy_mob)))
 		if(target.is_invisible_to(proxy_mob))
+			continue
+		if(fov_comp && fov_comp.is_mob_hidden(target))
 			continue
 		original_mob.add_client_image(target.hud_list[XENO_HUD])
 
