@@ -38,6 +38,7 @@
 /obj/item/clothing/mask/gas/german,
 /obj/item/gun/projectile/shotgun/pump/combat/hos,
 /obj/item/clothing/accessory/storage/bandolier,
+/obj/item/storage/box/shotgun/shells,
 /turf/simulated/floor/trim/wood2,
 /area/crew_quarters/heads/hos)
 "as" = (
@@ -3081,6 +3082,8 @@
 /obj/item/reagent_containers/vessel/mug/heart{
 	pixel_y = -4
 	},
+/obj/item/gun/projectile/revolver/detective,
+/obj/item/ammo_magazine/c38,
 /turf/simulated/floor/trim/carpet/gblue,
 /area/crew_quarters/heads/cmo)
 "NA" = (
