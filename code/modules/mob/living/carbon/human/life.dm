@@ -1505,14 +1505,17 @@
 	if(drunk)
 		if(medbot)
 			if(!drunk_music_playing)
+				spawn(10 SECONDS)
 				playsound_local(src, 'sound/music/serpenti.mp3', 35, 0)
 				drunk_music_playing = TRUE
 		if(secbot)
 			if(!drunk_music_playing)
+				spawn(10 SECONDS)
 				playsound_local(src, 'sound/music/operatives.ogg', 35, 0)
 				drunk_music_playing = TRUE
 		if(captain)
 			if(!drunk_music_playing)
+				spawn(10 SECONDS)
 				playsound_local(src, 'sound/music/captain.mp3', 35, 0)
 				drunk_music_playing = TRUE
 	else
