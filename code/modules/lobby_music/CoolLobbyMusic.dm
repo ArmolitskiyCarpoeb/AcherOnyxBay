@@ -13,9 +13,13 @@
 	title = "System Shock - Intro"
 	song = 'sound/music/CoolLobbyMusic/SS_intro.ogg'
 
-*/
-
 /lobby_music/tree
 	artist = "Lorn"
 	title = "Unfolding"
 	song = 'sound/music/CoolLobbyMusic/Lorn_Unfolding.ogg'
+*/
+
+/lobby_music/space_asshole
+	artist = "Chris Remo"
+	title = "SPACE ASSHOLE"
+	song = 'sound/music/space_asshole.ogg'
