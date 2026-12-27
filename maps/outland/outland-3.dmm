@@ -39,6 +39,7 @@
 /obj/item/gun/projectile/shotgun/pump/combat/hos,
 /obj/item/clothing/accessory/storage/bandolier,
 /obj/item/storage/box/shotgun/shells,
+/obj/item/clothing/under/rank/cardinal,
 /turf/simulated/floor/trim/wood2,
 /area/crew_quarters/heads/hos)
 "as" = (
@@ -3240,6 +3241,7 @@
 	},
 /obj/item/device/radio/headset/heads/captain,
 /obj/item/gun/energy/stunner,
+/obj/item/clothing/under/rank/captain,
 /turf/simulated/floor/trim/wood2,
 /area/crew_quarters/captain)
 "Ps" = (
